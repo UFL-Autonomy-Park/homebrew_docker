@@ -154,7 +154,7 @@ server on the discovery server (192.168.1.201). Message ages are computed
 across machines, so their clocks must agree, and chrony only steps the clock
 in its first few updates after boot; afterwards it slews it gradually instead
 of jumping it. The full guide, including the server and how to undo
-everything, is [docs/TIME_SYNC.md](docs/TIME_SYNC.md).
+everything, is at https://autonomypark.org/networking/chrony-time-sync/.
 
 Installing chrony removes `systemd-timesyncd` (the two packages conflict; this won't be required once the lab goes to Ubuntu 26.04):
 
@@ -1243,7 +1243,7 @@ container. Before starting ROS, the entrypoint waits for two things:
 1. **Network:** `wlan0` has an IPv4 address and a default route.
 2. **Clock:** the clock agrees with the lab time server (192.168.1.201)
    within 10 ms on 3 checks in a row
-   (see [docs/TIME_SYNC.md](docs/TIME_SYNC.md)).
+   (see https://autonomypark.org/networking/chrony-time-sync/).
 
 > [!IMPORTANT]
 > **No time server, no ROS.** If either wait times out
@@ -1270,7 +1270,7 @@ chronyc sources
 
 The `192.168.1.201` line must start with `^*`. If it does not, check that the
 discovery server is on and reachable (`ping -c 3 192.168.1.201`) and that
-chrony runs there (`chronyc tracking` on the server; docs/TIME_SYNC.md §1).
+chrony runs there (`chronyc tracking` on the server; https://autonomypark.org/networking/chrony-time-sync/).
 
 > [!NOTE]
 > Docker's restart policy (`restart: unless-stopped`) starts the container as
